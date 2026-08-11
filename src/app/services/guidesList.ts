@@ -32,5 +32,13 @@ export const GUIDES: GuideMeta[] = [
     date: '31-Julio-2026',
     tags: ['OpenSpec', 'Spec-Driven', 'guía'],
     fileName: 'guia-corta-openspec.md',
+  },
+  {
+    route: 'guia-corta-FDSE',
+    title: '¿Qué es un Forward-Deployed Software Engineer?',
+    description: 'Una guía rápida sobre el rol del ingeniero de software en campo y su utilidad para una compañía.',
+    date: '11-Agosto-2026',
+    tags: ['FDSE', 'innovación','FDE', 'guía'],
+    fileName: 'guia-corta-fdse.md',
   }
 ];
