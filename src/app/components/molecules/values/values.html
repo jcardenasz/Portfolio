@@ -1,5 +1,5 @@
 <div class="values-container">
-  @for (value of values; track value.title) {
-    <app-pill [item]="value" trigger="hover" />
+  @for (value of i18n.t().values; track $index) {
+    <app-pill [item]="value" />
   }
 </div>

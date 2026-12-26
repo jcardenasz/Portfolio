@@ -1,17 +1,15 @@
+@let t = i18n.t().description;
 <section class="description">
 
   <!-- TOP: image + text -->
   <div class="description-top">
     <div class="description-image">
-      <img src="profilePicture.jpg" alt="Profile Picture" />
+      <img src="profilePicture.jpg" [alt]="t.photoAlt" />
     </div>
 
     <div class="description-content">
-      <h2>Who am I</h2>
-      <p>
-        I'm a Systems and Computing Engineer graduate-to-be passionate about building robust, well-crafted software.
-        With experience across multiple languages and frameworks, I thrive on solving complex problems and staying at the edge of new technologies always with a clear eye on what the business actually needs.
-      </p>
+      <h2>{{ t.title }}</h2>
+      <p>{{ t.text }}</p>
     </div>
   </div>
 

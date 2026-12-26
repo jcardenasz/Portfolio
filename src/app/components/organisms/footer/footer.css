@@ -66,6 +66,26 @@
   opacity: 0.7;
 }
 
-.footer-bottom p {
-  margin-right: 8rem;
+@media (min-width: 768px) {
+  .footer-bottom p {
+    margin-right: 8rem;
+  }
+}
+
+/* Phones: stack the three blocks, centered */
+@media (max-width: 767px) {
+  .footer {
+    padding: 1.5rem 1rem 1rem;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .footer-links,
+  .footer-logo {
+    padding-left: 0;
+  }
 }

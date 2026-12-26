@@ -1,5 +1,3 @@
-<link href='https://fonts.googleapis.com/css?family=Montserrat' rel='stylesheet'>
-<div style="font-family: 'Montserrat', sans-serif;">
 
 # ¿En qué consiste el rol de Forward Deployed Software Engineer?
 
@@ -34,5 +32,3 @@ Es importante tener la lupa puesta en los matices y las sutilezas del entorno de
 - [Forward Deployed Engineer - Wikipedia](https://en.wikipedia.org/wiki/Forward_Deployed_Engineer)
 
 *Guía creada por **Juan Camilo Cárdenas Zabala**, adaptando información de las referencias.*
-
-</div>

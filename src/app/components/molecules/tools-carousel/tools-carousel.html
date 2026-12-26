@@ -1,10 +1,10 @@
 <section class="tools-section">
   <div class="container">
-    <h2 class="title">Technologies and Tools used</h2>
+    <h2 class="title">{{ i18n.t().tools.title }}</h2>
 
     <div class="carousel">
       <div class="track">
-        @for (brand of duplicatedBrands; track + $index) {
+        @for (brand of duplicatedBrands; track $index) {
           <app-brand
             [Name]="brand.name"
             [Image]="brand.image"

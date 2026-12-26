@@ -1,11 +1,10 @@
-<div class="about-container mx-auto max-w-6xl py-20 pt-30">
+@let t = i18n.t().about;
+<div class="about-container mx-auto max-w-6xl pt-12 pb-20 px-6">
   <!-- Hero Section -->
-  <section class="hero text-center text-gray-800">
+  <section class="hero text-center text-ink">
     <h1 class="text-4xl font-bold mb-8">Juan Camilo Cárdenas Zabala</h1>
-    <h2 class="text-2xl font-semibold mb-4">Systems and Computing Engineer</h2>
-    <p class="text-xl text-gray-600 mb-16">
-      Systems and computing Engineer from Universidad Nacional de Colombia. Focused on Backend Development, Cloud Infrastructure, and AI Automation for enterprise solutions.
-    </p>
+    <h2 class="text-2xl font-semibold mb-4">{{ t.role }}</h2>
+    <p class="text-xl text-muted mb-16">{{ t.intro }}</p>
   </section>
 
 <!-- Socials -->
@@ -14,77 +13,57 @@
   <!-- Experience Section -->
   <section class="experience md:grid grid-cols-2 gap-8">
     <div class="w-full max-w-xl p-4">
-      <h2 class="text-2xl font-bold mb-4">Professional Experience</h2>
+      <h2 class="text-2xl font-bold mb-4">{{ t.experienceTitle }}</h2>
       <ul class="mb-12">
-        <li>Thesis student in networking at Unal (2026-Present)</li>
-        <li>Cloud and Infra intern at Endava (2025-2026)</li>
-        <li>Bilingual Agent at Teleperformance (2022-2023)</li>
+        @for (item of t.experience; track item) {
+          <li>{{ item }}</li>
+        }
       </ul>
     </div>
     <div class="w-full max-w-xl p-4">
-      <h2 class="text-2xl font-bold mb-4">Technical Expertise</h2>
+      <h2 class="text-2xl font-bold mb-4">{{ t.expertiseTitle }}</h2>
       <ul class="mb-12">
-        <li>Cloud Platforms: AWS, Azure</li>
-        <li>Backend Tech: Node.js, Python, Golang</li>
-        <li>Frontend Tech: React, Angular, NextJs</li>
+        @for (item of t.expertise; track item) {
+          <li>{{ item }}</li>
+        }
       </ul>
     </div>
   </section>
 
   <!-- Education -->
   <section class="education p-4">
-    <h2 class="text-2xl font-bold mb-4">Education</h2>
+    <h2 class="text-2xl font-bold mb-4">{{ t.educationTitle }}</h2>
     <div class="flex flex-wrap gap-4">
-      <div class="text-gray-700">
-        <p class="font-bold">BS in Systems Engineering and Computing</p>
-        <p class="text-sm text-gray-600">Universidad Nacional de Colombia (2020-2026)</p>
-      </div>
-      <div class="text-gray-700">
-        <p class="font-bold">Bilingual Bachelor's Degree</p>
-        <p class="text-sm text-gray-600">José Allamano Bilingual School (2014-2019)</p>
-      </div>
+      @for (item of t.education; track item.degree) {
+        <div class="text-soft">
+          <p class="font-bold">{{ item.degree }}</p>
+          <p class="text-sm text-muted">{{ item.school }}</p>
+        </div>
+      }
     </div>
   </section>
 
   <!-- Certifications -->
   <section class="certifications p-4">
-    <h2 class="text-2xl font-bold mb-4">Certifications</h2>
+    <h2 class="text-2xl font-bold mb-4">{{ t.certificationsTitle }}</h2>
     <ul class="mb-12">
-      <li><a href="https://www.credly.com/badges/066f7e1d-4f4f-4dfc-80ac-340cd3a8ef1b" target="_blank" rel="noopener noreferrer">
-        Python for Data Science, IBM (Mar 2023).
-      </a></li>
-      <li><a href="https://www.credly.com/badges/6e6fe22a-4e50-46c7-8509-bff56b7505ce" target="_blank" rel="noopener noreferrer">
-        Data Analysis Using Python, IBM (Mar 2023).
-      </a></li>
-      <li><a href="https://www.credly.com/badges/1a4fece1-8087-475b-896b-fbfcbad349fd" target="_blank" rel="noopener noreferrer">
-        Data Visualization using Python, IBM (Mar 2023).
-      </a></li>
-      <li><a href="https://www.credly.com/badges/7d4c52a2-443f-40df-a635-40fb5091e18f" target="_blank" rel="noopener noreferrer">
-        Introduction to Cybersecurity, Cisco Networking Academy (Dec 2024).
-      </a></li>
-      <li><a href="https://www.credly.com/badges/aec1d413-f332-41e0-a0d1-aa56d5025af6" target="_blank" rel="noopener noreferrer">
-        Junior Cybersecurity Analyst Career Path, Cisco Networking Academy (Jan 2025).
-      </a></li>
-      <li><a href="https://www.credly.com/badges/5d8e17e0-090c-4d3b-beb5-fa85a7cb03ca/public_url" target="_blank" rel="noopener noreferrer">
-        LFS158: Introduction to Kubernetes, The Linux Foundation (Feb 2025).
-      </a></li>
-      <li><a href="https://awsentrena.ontidwit.com/badge?id=ab1aa382-1b31-49bc-aa68-13aab76272b6" target="_blank" rel="noopener noreferrer">
-        IA sin límites, AWS entrena (Jul 2026).
-      </a></li>
-      <li><a href="https://awsentrena.ontidwit.com/badge?id=38abed11-2021-4e35-ac90-15db29eb4089" target="_blank" rel="noopener noreferrer">
-        AI Fundamentals, TIDWIT (Jul 2026).
-      </a></li>
+      @for (cert of certifications; track cert.url) {
+        <li>
+          <a [href]="cert.url" target="_blank" rel="noopener noreferrer">
+            {{ cert.name }} ({{ i18n.date(cert.date, { month: 'short', year: 'numeric' }) }}).
+          </a>
+        </li>
+      }
     </ul>
   </section>
 
   <!-- Languages -->
   <section class="languages p-4">
-    <h2 class="text-2xl font-bold mb-4">Languages</h2>
+    <h2 class="text-2xl font-bold mb-4">{{ t.languagesTitle }}</h2>
     <ul class="flex flex-wrap gap-4 mb-12">
-      <li>Spanish (Native)</li>
-      <li>English (Fluent)</li>
-      <li>French (Beginner)</li>
-      <li>Russian (Beginner)</li>
+      @for (language of t.languages; track language) {
+        <li>{{ language }}</li>
+      }
     </ul>
   </section>
 </div>

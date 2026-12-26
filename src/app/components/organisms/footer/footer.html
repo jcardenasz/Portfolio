@@ -1,32 +1,32 @@
+@let t = i18n.t();
 <footer class="footer">
   <div class="footer-content">
     <ul class="footer-links">
-      <li><app-button redirect="/" variant="footer">Home</app-button></li>
-      <li><app-button redirect="/about" variant="footer">About</app-button></li>
-      <li><app-button redirect="/projects" variant="footer">Projects</app-button></li>
-      <li><app-button redirect="/contact" variant="footer">Contact</app-button></li>
-      <li><app-button redirect="/guides" variant="footer">Guides</app-button></li>
+      @for (link of links; track link.path) {
+        <li><app-button [redirect]="link.path" variant="footer">{{ t.nav[link.key] }}</app-button></li>
+      }
     </ul>
 
     <div class="footer-logo">
-      <a href="/" class="logo-image">
-        <img src="favicon.ico" width="120"/>
+      <a [routerLink]="i18n.path('/')" class="logo-image" [attr.aria-label]="t.nav.homeLabel">
+        <img src="favicon.ico" width="120" alt="" />
       </a>
       <h2>Juan Camilo Cardenas Zabala</h2>
-      <p>Full Stack Software Developer</p>
+      <p>{{ t.footer.role }}</p>
     </div>
 
     <div class="footer-social">
-      <a href="https://github.com/jcardenasz" target="_blank" rel="noopener noreferrer">
+      <a href="https://github.com/jcardenasz" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
         <app-icon name="github" size="md"></app-icon>
       </a>
-      <a href="https://linkedin.com/in/jccardenasz" target="_blank" rel="noopener noreferrer">
+      <a href="https://linkedin.com/in/jccardenasz" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
         <app-icon name="linkedin" size="lg"></app-icon>
       </a>
       <a
         href="https://instagram.com/camilo_cz?igsh=eWI4c3hleGhqaDRz"
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="Instagram"
       >
         <app-icon name="instagram" size="md"></app-icon>
       </a>
@@ -34,6 +34,6 @@
   </div>
 
   <div class="footer-bottom">
-    <p>© 2026 Juan Cárdenas. All rights reserved.</p>
+    <p>© 2026 Juan Cárdenas. {{ t.footer.rights }}</p>
   </div>
 </footer>

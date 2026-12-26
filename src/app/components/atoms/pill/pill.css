@@ -1,9 +1,13 @@
+/* Sits on the blue values band, which is the same in both themes */
 .pill {
   position: relative;
+  display: block;
+  width: 100%;
   padding: 12px 16px;
   border-radius: 999px;
-  background: #1e1e1e;
-  color: #fff;
+  background: #ffffff;
+  color: #000000;
+  text-align: left;
   cursor: pointer;
   overflow: hidden;
 
@@ -30,10 +34,10 @@
 }
 
 .pill-description {
+  display: block;
   font-size: 13px;
   line-height: 1.4;
-  color: #cfcfcf;
-  text-align: justify;
+  color: #000000;
 
   opacity: 0;
   max-height: 0;
@@ -45,25 +49,15 @@
     margin-top 0.3s ease;
 }
 
-.pill.active {
+.pill:hover,
+.pill:focus-visible {
   border-radius: 16px;
-background: RGBA(0, 0, 0, 0.25);
-background: linear-gradient(181deg, #1e1e1e 0%, rgba(82, 116, 193, 1) 93%, rgba(97, 165, 237, 1) 100%);
+  background: #e0e7ff;
 }
 
-.pill.active .pill-description {
+.pill:hover .pill-description,
+.pill:focus-visible .pill-description {
   opacity: 1;
   max-height: 200px;
   margin-top: 8px;
-}
-
-@keyframes fadeInUp {
-  from {
-    transform: translateY(8px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
 }

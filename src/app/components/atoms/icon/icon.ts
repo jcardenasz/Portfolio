@@ -7,7 +7,7 @@ import { Component, Input } from '@angular/core';
   styleUrl:'./icon.css',
 })
 export class Icon {
-  @Input() name: 'github' | 'linkedin' | 'instagram' | 'home' | 'logo'= 'home';
+  @Input({ required: true }) name!: 'github' | 'linkedin' | 'instagram';
   @Input() size: 'sm' | 'md' | 'lg' | 'xl' = 'md';
 
   get iconSrc(): string{

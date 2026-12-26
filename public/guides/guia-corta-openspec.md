@@ -1,5 +1,3 @@
-<link href='https://fonts.googleapis.com/css?family=Montserrat' rel='stylesheet'>
-<div style="font-family: 'Montserrat', sans-serif;">
 
 # Guía corta sobre OpenSpec y Spec-Driven Development
 
@@ -393,5 +391,3 @@ Aquí te dejo una tabla donde verás como es la sintaxis para diferentes asisten
 ---
 
 *Guía creada por **Juan Camilo Cárdenas Zabala**, adaptando información de la documentación oficial de OpenSpec y material sobre Spec-Driven Development.*
-
-</div>

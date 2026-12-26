@@ -20,3 +20,12 @@
   filter: grayscale(0%);
   transform: scale(1.1);
 }
+
+/* Dark band in dark theme: light silhouettes instead of dark logos that would vanish */
+:host-context([data-theme='dark']) .brand-image {
+  filter: grayscale(100%) invert(1);
+}
+
+:host-context([data-theme='dark']) .brand-image:hover {
+  filter: none;
+}

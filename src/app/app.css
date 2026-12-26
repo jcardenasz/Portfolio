@@ -1,13 +1,18 @@
-html, body {
-  height: 100%;
-  margin: 0;
-}
-app-root {
-  min-height: 100vh;
+/* Header, page, footer: the footer stays at the bottom on short pages */
+:host {
+  min-height: 100dvh;
   display: grid;
   grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Sticky (not fixed) so the header takes its own space and no page needs a top offset */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
 }
 
 .app-container {
-  overflow-y: auto;
+  overflow-x: clip;
 }

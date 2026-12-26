@@ -1,14 +1,16 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, inject } from '@angular/core';
 import { RouterLink } from "@angular/router";
-import { NgClass } from "@angular/common";
+import { I18n } from '../../../services/i18n.service';
 
 @Component({
   selector: 'app-button',
-  imports: [RouterLink, NgClass],
+  imports: [RouterLink],
   templateUrl: './button.html',
   styleUrl: './button.css',
 })
 export class Button {
+  protected i18n = inject(I18n);
+  /** App path without language prefix, e.g. '/about'. */
   @Input() redirect!: string;
-  @Input() variant: 'primary' | 'secondary' | 'navbar' | 'footer' = 'primary';
+  @Input() variant: 'navbar' | 'footer' = 'navbar';
 }

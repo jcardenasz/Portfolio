@@ -5,3 +5,4 @@ export { Projects } from './projects/projects';
 export { ProjectDetail } from './project-detail/project-detail';
 export { Guides } from './guides/guides';
 export { GuideDetail } from './guide-detail/guide-detail';
+export { NotFound } from './not-found/not-found';

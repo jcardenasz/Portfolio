@@ -1,8 +1,10 @@
+import { Localized } from './i18n.model';
+
 export interface GuideMeta {
   route: string;       // used in the URL: /guides/:route
-  title: string;
-  description: string;
-  date: string;
-  tags?: string[];
-  fileName: string;    // e.g. 'angular-signals.md'
+  title: Localized;
+  description: Localized;
+  date: string;        // ISO, e.g. '2026-07-30'
+  tags?: Localized<string[]>;
+  fileName: string;    // Spanish in guides/, English in guides/en/
 }

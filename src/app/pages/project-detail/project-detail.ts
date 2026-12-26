@@ -3,16 +3,17 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { projects } from '../../components/molecules/project-block/projectList';
+import { I18n } from '../../services/i18n.service';
 
 @Component({
   selector: 'app-project-detail',
-  standalone: true,
   imports: [RouterLink],
   templateUrl: './project-detail.html',
   styleUrls: ['./project-detail.css']
 })
 export class ProjectDetail {
   private route = inject(ActivatedRoute);
+  protected i18n = inject(I18n);
 
   private routeParam = toSignal(
     this.route.paramMap.pipe(map(params => params.get('route'))),

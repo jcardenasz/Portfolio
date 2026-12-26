@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
-import { Maintenance } from "../../components/molecules/maintenance/maintenance";
+import { Component, inject } from '@angular/core';
 import { ProjectBlock } from "../../components/molecules/project-block/project-block";
+import { I18n } from '../../services/i18n.service';
 
 @Component({
   selector: 'app-projects',
@@ -9,5 +9,5 @@ import { ProjectBlock } from "../../components/molecules/project-block/project-b
   styleUrl: './projects.css',
 })
 export class Projects {
-
+  protected i18n = inject(I18n);
 }

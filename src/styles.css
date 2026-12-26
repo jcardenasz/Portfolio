@@ -1,16 +1,76 @@
 /* You can add global styles to this file, and also import other style files */
 @import 'tailwindcss';
+
 @font-face {
     font-family: 'Satoshi';
-    src: 'fonts/Satoshi/Satoshi-Regular.ttf' format('truetype');
+    src: url('/fonts/Satoshi/Satoshi-Regular.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
 }
 @font-face {
     font-family: 'New Kansas';
-    src: 'fonts/NewKansas/NewKansas-Regular.otf' format('opentype');
+    src: url('/fonts/NewKansas/NewKansas-Regular.otf') format('opentype');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
+}
+
+/*
+ * Color tokens. Light values are the site's original colors; dark values come from the
+ * same neutral/blue family. The blue navbar, footer and values band stay the same in both.
+ * index.html sets data-theme on <html> before first paint.
+ */
+:root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #f4f6fb;
+    --surface-hover: #eaf0fd;
+    --band: #f0f0f0;
+    --border: #e4e8f2;
+    --rule: #e5e7eb;
+    --border-accent: #c3d4f7;
+    --ink: #0a0a0a;
+    --text: #111111;
+    --text-soft: #333333;
+    --text-muted: #555555;
+    --text-faint: #6b7280;
+    --accent: #1a56db;
+    --accent-strong: #0d3fa8;
+    --on-accent: #ffffff;
+    --code-bg: #0a0a0a;
+}
+
+:root[data-theme='dark'] {
+    color-scheme: dark;
+    --bg: #0f0f10;
+    --surface: #1a1a1a;
+    --surface-hover: #222222;
+    --band: #1a1a1a;
+    --border: #2a2a2a;
+    --rule: #2a2a2a;
+    --border-accent: #345091;
+    --ink: #f8fafc;
+    --text: #e0e0e0;
+    --text-soft: #c8c8c8;
+    --text-muted: #b0b0b0;
+    --text-faint: #8a8a8a;
+    --accent: #61a5ed;
+    --accent-strong: #8cbcf2;
+    --on-accent: #0a0a0a;
+    --code-bg: #050505;
+}
+
+/* Tailwind utilities for the tokens: text-ink, text-muted, text-accent, bg-surface… */
+@theme inline {
+    --color-ink: var(--ink);
+    --color-soft: var(--text-soft);
+    --color-muted: var(--text-muted);
+    --color-accent: var(--accent);
+    --color-surface: var(--surface);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
 }

@@ -1,5 +1,5 @@
 .contact-container {
-  color: #111;
+  color: var(--text);
 }
 
 .contact-hero p {
@@ -14,9 +14,9 @@
   align-items: center;
   gap: 0.65rem;
   padding: 0.9rem 1.75rem;
-  border: 1px solid #111;
+  border: 1px solid var(--text);
   border-radius: 999px;
-  color: #111;
+  color: var(--text);
   font-weight: 500;
   font-size: 1.05rem;
   text-decoration: none;
@@ -24,9 +24,9 @@
 }
 
 .mailto-button:hover {
-  background: #1a56db;
-  border-color: #1a56db;
-  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(26, 86, 219, 0.25);
 }
@@ -38,5 +38,5 @@
 .mailto-hint {
   margin-top: 1rem;
   font-size: 0.85rem;
-  color: #999;
+  color: var(--text-faint);
 }

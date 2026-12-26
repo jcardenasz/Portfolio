@@ -12,6 +12,12 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+## Languages and theme
+
+- **Languages:** English lives at `/…` and Spanish at `/es/…`; both are prerendered. UI text is in `src/app/i18n/translations.ts` (the Spanish object must match the English one, TypeScript enforces it). Data files use `{ en, es }` fields (`Localized` in `src/app/models/i18n.model.ts`). Guides: Spanish in `public/guides/`, English in `public/guides/en/` with the same file name. Use `i18n.path('/route')` for internal links so they keep the current language.
+- **Theme:** colors are CSS variables in `src/styles.css` (`:root` is light, `[data-theme='dark']` is dark). Use `var(--…)` instead of hex values in component CSS. The inline script in `src/index.html` applies the saved or system theme before first paint.
+- **Local SSR server:** `NG_ALLOWED_HOSTS=localhost npm run serve:ssr:Portfolio`; without it Angular falls back to client-side rendering.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
