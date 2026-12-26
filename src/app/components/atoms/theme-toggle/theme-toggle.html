@@ -1,5 +1,5 @@
 @let label = theme() === 'dark' ? t().controls.toLight : t().controls.toDark;
-<button type="button" class="toggle" (click)="toggle()" [attr.aria-label]="label" [title]="label">
+<button type="button" class="inline-flex size-11 cursor-pointer items-center justify-center transition-colors hover:text-accent" (click)="toggle()" [attr.aria-label]="label" [title]="label">
   @if (theme() === 'dark') {
     <!-- sun -->
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">

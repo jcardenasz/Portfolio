@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { Socials } from "../../components/molecules";
+import { CONTACT } from '../../core/contact';
 import { I18n } from '../../services/i18n.service';
 
 @Component({
@@ -10,7 +11,7 @@ import { I18n } from '../../services/i18n.service';
 })
 export class Contact {
   protected i18n = inject(I18n);
-  email = 'jucamiza28@gmail.com';
+  email = CONTACT.email;
 
   mailtoLink = computed(() => {
     const { subject, body } = this.i18n.t().contact;

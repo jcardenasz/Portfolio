@@ -1,24 +1,32 @@
 @let t = i18n.t();
-<nav class="navbar">
-  <div class="navbar-logo">
-    <a [routerLink]="i18n.path('/')" class="logo-image" [attr.aria-label]="t.nav.homeLabel">
-      <img src="icons/logo.svg" alt="" class="logo" width="64" height="64" />
+<nav class="border-b border-line bg-(--nav-bg) backdrop-blur-md backdrop-saturate-150">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 px-6 py-1.5 max-md:px-3">
+    <a [routerLink]="i18n.path('/')" class="flex h-12 items-center" [attr.aria-label]="t.nav.homeLabel">
+      <img src="icons/logo.svg" alt="" width="48" height="48" class="dark:invert" />
     </a>
-  </div>
-  <ul class="navbar-links">
-    @for (link of links; track link.path) {
-      <li><app-button [redirect]="link.path" variant="navbar">{{ t.nav[link.key] }}</app-button></li>
-    }
-  </ul>
-  <div class="navbar-controls">
-    <a
-      [routerLink]="i18n.alternateUrl()"
-      class="control"
-      [attr.hreflang]="t.controls.otherLang.toLowerCase()"
-      [attr.lang]="t.controls.otherLang.toLowerCase()"
-      [attr.aria-label]="t.controls.otherLangLabel"
-      [title]="t.controls.otherLangLabel"
-    >{{ t.controls.otherLang }}</a>
-    <app-theme-toggle></app-theme-toggle>
+    <ul class="ml-auto flex flex-wrap max-md:order-last max-md:ml-0 max-md:w-full max-md:justify-center">
+      @for (link of links; track link.path) {
+        <li>
+          <a
+            [routerLink]="i18n.path(link.path)"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="link.match"
+            ariaCurrentWhenActive="location"
+            class="inline-flex min-h-11 items-center border-b-2 border-transparent px-3 transition-colors hover:text-accent max-md:px-1.5 max-md:text-[0.9rem] [&.active]:border-accent"
+          >{{ t.nav[link.key] }}</a>
+        </li>
+      }
+    </ul>
+    <div class="flex items-center gap-1 max-md:ml-auto">
+      <a
+        [routerLink]="i18n.alternateUrl()"
+        class="inline-flex min-h-11 min-w-11 items-center justify-center px-3 text-[0.9rem] font-semibold tracking-wider transition-colors hover:text-accent"
+        [attr.hreflang]="t.controls.otherLang.toLowerCase()"
+        [attr.lang]="t.controls.otherLang.toLowerCase()"
+        [attr.aria-label]="t.controls.otherLangLabel"
+        [title]="t.controls.otherLangLabel"
+      >{{ t.controls.otherLang }}</a>
+      <app-theme-toggle></app-theme-toggle>
+    </div>
   </div>
 </nav>

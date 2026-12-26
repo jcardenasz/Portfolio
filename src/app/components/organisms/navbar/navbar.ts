@@ -1,16 +1,32 @@
 import { Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { Button, ThemeToggle } from '../../atoms';
+import { IsActiveMatchOptions, RouterLink, RouterLinkActive } from '@angular/router';
+import { ThemeToggle } from '../../atoms';
+import { Translation } from '../../../i18n/translations';
 import { I18n } from '../../../services/i18n.service';
-import { NAV_LINKS } from './nav-links';
+
+type NavKey = Exclude<keyof Translation['nav'], 'homeLabel'>;
+
+const NAV_LINKS: readonly { path: string; key: NavKey }[] = [
+  { path: '/', key: 'home' },
+  { path: '/about', key: 'about' },
+  { path: '/projects', key: 'projects' },
+  { path: '/contact', key: 'contact' },
+  { path: '/guides', key: 'guides' },
+];
+
+const matchOptions = (exact: boolean): IsActiveMatchOptions => ({
+  paths: exact ? 'exact' : 'subset',
+  queryParams: 'ignored',
+  matrixParams: 'ignored',
+  fragment: 'ignored',
+});
 
 @Component({
   selector: 'app-navbar',
-  imports: [Button, RouterLink, ThemeToggle],
+  imports: [RouterLink, RouterLinkActive, ThemeToggle],
   templateUrl: './navbar.html',
-  styleUrl: './navbar.css',
 })
 export class Navbar {
   protected i18n = inject(I18n);
-  protected links = NAV_LINKS;
+  protected links = NAV_LINKS.map(link => ({ ...link, match: matchOptions(link.path === '/') }));
 }

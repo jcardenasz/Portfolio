@@ -1,13 +1,24 @@
-<section class="hero-section">
-  <!-- Background video -->
-  <video class="hero-video" autoplay muted loop playsinline poster="poster.jpg" aria-hidden="true">
-    <source src="videoHeroSmallOne.mp4" type="video/mp4" />
-  </video>
-
-  <!-- Overlay text: screen readers get the full sentences, not the typing animation -->
-  <div class="hero-overlay">
-    <h1 [attr.aria-label]="i18n.t().hero.sentences.join('. ')">
-      <span aria-hidden="true">{{displayText()}}<span class="cursor" [class.blink]="mode() === 'waiting' || mode() === 'preWriting'">|</span></span>
-    </h1>
+@let t = i18n.t().home;
+<section class="mx-auto flex max-w-6xl flex-wrap items-center gap-12 px-6 pt-14 pb-12 md:pt-28 md:pb-20">
+  <div class="flex min-w-0 flex-[1_1_32rem] flex-col gap-5">
+    <p class="font-mono text-sm text-muted">{{ t.eyebrow }}</p>
+    <h1 class="text-5xl leading-none font-bold tracking-tight text-ink md:text-6xl">Juan Camilo Cárdenas</h1>
+    <p class="max-w-[34ch] text-xl leading-relaxed text-soft md:text-2xl">{{ t.pitch }}</p>
+    <div class="mt-2 flex flex-wrap gap-3">
+      <a [routerLink]="i18n.path('/projects')" class="inline-flex min-h-12 items-center rounded-full bg-accent px-6 font-semibold text-on-accent hover:bg-accent-strong">{{ t.viewProjects }}</a>
+      <a [routerLink]="i18n.path('/contact')" class="inline-flex min-h-12 items-center rounded-full border border-current px-6 font-semibold text-ink hover:text-accent">{{ t.contactMe }}</a>
+    </div>
+    <div class="flex gap-5 text-accent">
+      <a [href]="contact.github" target="_blank" rel="noopener noreferrer" class="py-2 hover:text-accent-strong">GitHub <span aria-hidden="true">↗</span></a>
+      <a [href]="contact.linkedin" target="_blank" rel="noopener noreferrer" class="py-2 hover:text-accent-strong">LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
   </div>
+  <img
+    src="profilePicture.webp"
+    fetchpriority="high"
+    [alt]="t.photoAlt"
+    width="280"
+    height="280"
+    class="mx-auto aspect-square w-52 rounded-full border-2 border-accent object-cover md:w-70"
+  />
 </section>

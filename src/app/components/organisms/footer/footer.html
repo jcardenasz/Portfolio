@@ -1,39 +1,18 @@
-@let t = i18n.t();
-<footer class="footer">
-  <div class="footer-content">
-    <ul class="footer-links">
-      @for (link of links; track link.path) {
-        <li><app-button [redirect]="link.path" variant="footer">{{ t.nav[link.key] }}</app-button></li>
-      }
-    </ul>
-
-    <div class="footer-logo">
-      <a [routerLink]="i18n.path('/')" class="logo-image" [attr.aria-label]="t.nav.homeLabel">
-        <img src="favicon.ico" width="120" alt="" />
-      </a>
-      <h2>Juan Camilo Cardenas Zabala</h2>
-      <p>{{ t.footer.role }}</p>
+@let t = i18n.t().footer;
+<div class="border-t border-line bg-surface">
+  <div class="mx-auto flex max-w-6xl flex-col gap-5 px-6 pt-8 pb-6">
+    <div class="flex flex-wrap items-center justify-between gap-5">
+      <div class="flex flex-col gap-1">
+        <span class="text-lg font-semibold text-ink">Juan Camilo Cárdenas Zabala</span>
+        <span class="text-muted">{{ t.role }}</span>
+      </div>
+      <ul class="flex flex-wrap gap-x-5">
+        @for (link of links; track link.label) {
+          <li><a [href]="link.href" target="_blank" rel="noopener noreferrer" class="inline-block py-2 hover:text-accent">{{ link.label }}</a></li>
+        }
+        <li><a [href]="mailto" class="inline-block py-2 hover:text-accent">Email</a></li>
+      </ul>
     </div>
-
-    <div class="footer-social">
-      <a href="https://github.com/jcardenasz" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-        <app-icon name="github" size="md"></app-icon>
-      </a>
-      <a href="https://linkedin.com/in/jccardenasz" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-        <app-icon name="linkedin" size="lg"></app-icon>
-      </a>
-      <a
-        href="https://instagram.com/camilo_cz?igsh=eWI4c3hleGhqaDRz"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Instagram"
-      >
-        <app-icon name="instagram" size="md"></app-icon>
-      </a>
-    </div>
+    <p class="border-t border-line pt-4 text-sm text-muted">© 2026 Juan Cárdenas. {{ t.rights }}</p>
   </div>
-
-  <div class="footer-bottom">
-    <p>© 2026 Juan Cárdenas. {{ t.footer.rights }}</p>
-  </div>
-</footer>
+</div>

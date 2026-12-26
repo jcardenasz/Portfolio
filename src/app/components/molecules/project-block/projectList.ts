@@ -1,5 +1,11 @@
 import { Localized } from '../../../models/i18n.model';
 
+export interface FeaturedDetails {
+  year: number;
+  context: Localized;
+  outcome: Localized;
+}
+
 export interface Project {
   name: Localized;
   images: string[];
@@ -7,7 +13,12 @@ export interface Project {
   BulletPoints: Localized<string[]>;
   stack: string[];
   route: string;
+  featured?: FeaturedDetails;
 }
+
+export type FeaturedProject = Project & { featured: FeaturedDetails };
+
+export const isFeatured = (project: Project): project is FeaturedProject => project.featured !== undefined;
 
 export const projects: Project[] = [
   {
@@ -39,14 +50,22 @@ export const projects: Project[] = [
     stack: [
       'Golang',
       'SNMP',
-      'Functional Programming',
       'RabbitMQ',
       'REST API',
       'WebSocket',
+      'Functional Programming',
       'JSON',
       'GitHub',
     ],
     route: 'graduation-project',
+    featured: {
+      year: 2026,
+      context: { en: 'Thesis · UNAL', es: 'Tesis · UNAL' },
+      outcome: {
+        en: 'Polls Cisco wireless controllers over SNMP and publishes access-point occupancy in under 30 seconds.',
+        es: 'Consulta los controladores inalámbricos Cisco por SNMP y publica la ocupación de los puntos de acceso en menos de 30 segundos.',
+      },
+    },
   },
   {
     name: {
@@ -84,7 +103,7 @@ export const projects: Project[] = [
       es: 'Tech Trend Emporium',
     },
     images: [
-      '/images/Projects/TechTrendEmporium/carousel.png'
+      '/images/Projects/TechTrendEmporium/carousel.webp'
     ],
     description: {
       en: 'Tech Trend Emporium is a full-stack e-commerce application developed to provide a secure, scalable, and user-friendly online shopping experience. My primary contributions included developing the frontend and architecting the database, translating business requirements into an intuitive interface and a well-structured data model. The database was designed to efficiently support core e-commerce features such as authentication, product catalog management, shopping carts, wishlists, customer reviews, and order management. Through this project, I gained hands-on experience building responsive web interfaces, designing normalized database schemas, and collaborating in an Agile development environment using Git and Scrum methodologies. Another primary contribution of mine was facing and solving the challenge of following CI/CD best practices and implementing a CI/CD pipeline using GitHub Actions, which automated the testing and deployment processes, ensuring that new features and bug fixes could be delivered quickly and reliably to production, while using AWS and Azure cloud resources. This project was implemented during my time as an intern at Endava.',
@@ -111,6 +130,14 @@ export const projects: Project[] = [
       'GitHub',
     ],
     route: 'tech-trend-emporium',
+    featured: {
+      year: 2025,
+      context: { en: 'Endava internship', es: 'Práctica en Endava' },
+      outcome: {
+        en: 'Full-stack e-commerce app: I built the frontend and designed the database.',
+        es: 'E-commerce full stack: construí el frontend y diseñé la base de datos.',
+      },
+    },
   },
   {
     name: {
@@ -191,6 +218,14 @@ export const projects: Project[] = [
       'GitHub',
     ],
     route: 'valracol',
+    featured: {
+      year: 2024,
+      context: { en: 'Client project', es: 'Proyecto para cliente' },
+      outcome: {
+        en: 'Product catalogue and store map for a Colombian supplier of industrial electrical materials.',
+        es: 'Catálogo de productos y mapa de tiendas para un proveedor colombiano de materiales eléctricos industriales.',
+      },
+    },
   },
   {
     name: {

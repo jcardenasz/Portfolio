@@ -1,3 +1,89 @@
+@let t = i18n.t();
+@let lang = i18n.lang();
 <app-hero></app-hero>
-<app-description></app-description>
-<app-tools-carousel></app-tools-carousel>
+
+<section class="mx-auto flex max-w-6xl flex-col gap-7 px-6 py-12 md:py-16">
+  <header class="flex flex-wrap items-baseline justify-between gap-3">
+    <h2 class="text-3xl font-bold text-ink">{{ t.home.workTitle }}</h2>
+    <a [routerLink]="i18n.path('/projects')" class="font-semibold text-accent hover:text-accent-strong">{{ t.home.allProjects }} <span aria-hidden="true">→</span></a>
+  </header>
+  <div class="grid gap-6 md:grid-cols-3">
+    @for (project of featuredProjects; track project.route) {
+      <a [routerLink]="i18n.path('/projects/' + project.route)" class="flex flex-col overflow-hidden rounded-xl border border-line bg-canvas hover:border-accent">
+        <img [src]="project.images[0]" alt="" loading="lazy" class="aspect-[16/10] w-full border-b border-line bg-surface object-cover" />
+        <div class="flex flex-1 flex-col gap-2.5 p-5">
+          <p class="font-mono text-sm text-muted">{{ project.featured.year }} · {{ project.featured.context[lang] }}</p>
+          <h3 class="text-xl font-bold text-ink">{{ project.name[lang] }}</h3>
+          <p class="flex-1 leading-relaxed text-soft">{{ project.featured.outcome[lang] }}</p>
+          <p class="font-mono text-sm text-accent">{{ project.stack.slice(0, 4).join(' · ') }}</p>
+        </div>
+      </a>
+    }
+  </div>
+</section>
+
+<section class="border-y border-line bg-surface">
+  <div class="mx-auto flex max-w-6xl flex-wrap gap-12 px-6 py-12 md:py-20">
+    <div class="flex min-w-0 flex-[1_1_24rem] flex-col gap-3.5">
+      <h2 class="text-3xl font-bold text-ink">{{ t.home.aboutTitle }}</h2>
+      <p class="max-w-[52ch] text-lg leading-relaxed text-soft">{{ t.home.aboutText }}</p>
+      <a [routerLink]="i18n.path('/about')" class="font-semibold text-accent hover:text-accent-strong">{{ t.home.moreAbout }} <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="grid min-w-0 flex-[1_1_30rem] gap-4 self-center sm:grid-cols-3">
+      @for (stat of stats(); track stat.label) {
+        <li class="flex flex-col gap-2 rounded-xl border border-line bg-canvas p-5">
+          <span class="text-3xl font-bold text-accent">{{ stat.value }}</span>
+          <span class="leading-normal text-muted">{{ stat.label }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="mx-auto flex max-w-6xl flex-wrap gap-14 px-6 py-12 md:py-20">
+  <div class="flex min-w-0 flex-[1_1_28rem] flex-col gap-5">
+    <h2 class="text-3xl font-bold text-ink">{{ t.about.experienceTitle }}</h2>
+    <ol>
+      @for (job of t.about.experience; track $index) {
+        <li class="flex flex-wrap gap-x-6 gap-y-1 border-t border-line py-4">
+          <span class="w-32 font-mono text-sm leading-7 text-muted">{{ job.years }}</span>
+          <span class="flex flex-col">
+            <span class="font-semibold text-ink">{{ job.role }}</span>
+            <span class="text-muted">{{ job.org }}</span>
+          </span>
+        </li>
+      }
+    </ol>
+  </div>
+  <div class="flex min-w-0 flex-[1_1_24rem] flex-col gap-5">
+    <h2 class="text-3xl font-bold text-ink">{{ t.about.skillsTitle }}</h2>
+    <app-skills></app-skills>
+  </div>
+</section>
+
+<section class="mx-auto flex max-w-6xl flex-col gap-5 px-6 pb-12 md:pb-20">
+  <header class="flex flex-wrap items-baseline justify-between gap-3">
+    <h2 class="text-3xl font-bold text-ink">{{ t.home.guidesTitle }}</h2>
+    <a [routerLink]="i18n.path('/guides')" class="font-semibold text-accent hover:text-accent-strong">{{ t.home.allGuides }} <span aria-hidden="true">→</span></a>
+  </header>
+  <ul>
+    @for (guide of latestGuides; track guide.route) {
+      <li class="border-t border-line">
+        <a [routerLink]="i18n.path('/guides/' + guide.route)" class="flex flex-wrap items-baseline gap-x-6 gap-y-1 py-4 hover:text-accent">
+          <span class="w-32 font-mono text-sm text-muted">{{ i18n.date(guide.date, { dateStyle: 'medium' }) }}</span>
+          <span class="flex-[1_1_20rem] text-lg font-semibold">{{ guide.title[lang] }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="mx-auto max-w-6xl px-6 pb-14 md:pb-24">
+  <div class="flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-line p-8 md:p-14">
+    <div class="flex min-w-0 flex-[1_1_26rem] flex-col gap-2.5">
+      <h2 class="text-3xl font-bold text-ink">{{ t.home.ctaTitle }}</h2>
+      <p class="text-lg text-muted">{{ t.home.ctaText }}</p>
+    </div>
+    <a [href]="'mailto:' + contact.email" class="inline-flex min-h-12 items-center rounded-full bg-accent px-6 font-semibold text-on-accent hover:bg-accent-strong">{{ contact.email }}</a>
+  </div>
+</section>

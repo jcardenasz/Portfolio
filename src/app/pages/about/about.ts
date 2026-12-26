@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Socials } from "../../components/molecules/socials/socials";
+import { Skills, Socials } from '../../components/molecules';
 import { I18n } from '../../services/i18n.service';
 
 interface Certification {
@@ -10,7 +10,7 @@ interface Certification {
 
 @Component({
   selector: 'app-about',
-  imports: [Socials],
+  imports: [Skills, Socials],
   templateUrl: './about.html',
   styleUrl: './about.css',
 })
