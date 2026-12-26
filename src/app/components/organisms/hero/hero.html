@@ -1,11 +1,13 @@
 <section class="hero-section">
   <!-- Background video -->
-  <video class="hero-video" autoplay muted loop playsinline poster="poster.jpg">
+  <video class="hero-video" autoplay muted loop playsinline poster="poster.jpg" aria-hidden="true">
     <source src="videoHeroSmallOne.mp4" type="video/mp4" />
   </video>
 
-  <!-- Overlay text -->
+  <!-- Overlay text: screen readers get the full sentences, not the typing animation -->
   <div class="hero-overlay">
-    <h1>{{displayText()}}<span class="cursor" [class.blink]="mode() === 'waiting' || mode() === 'preWriting'">|</span></h1>
+    <h1 [attr.aria-label]="i18n.t().hero.sentences.join('. ')">
+      <span aria-hidden="true">{{displayText()}}<span class="cursor" [class.blink]="mode() === 'waiting' || mode() === 'preWriting'">|</span></span>
+    </h1>
   </div>
 </section>

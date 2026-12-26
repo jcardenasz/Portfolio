@@ -1,29 +1,41 @@
-interface Project {
-  name: string;
+import { Localized } from '../../../models/i18n.model';
+
+export interface Project {
+  name: Localized;
   images: string[];
-  description: string;
-  BulletPoints: string[];
+  description: Localized;
+  BulletPoints: Localized<string[]>;
   stack: string[];
   route: string;
 }
 
 export const projects: Project[] = [
   {
-    name: 'SNMP WLAN Recolector, processor and publisher method, Universidad Nacional Bogotá',
+    name: {
+      en: 'SNMP WLAN Collector, Processor and Publisher Method, Universidad Nacional de Colombia, Bogotá',
+      es: 'Método recolector, procesador y publicador SNMP para WLAN, Universidad Nacional de Colombia, sede Bogotá',
+    },
     images: [
       '/images/Projects/GraduationProject/snmp-recolector.webp'
     ],
-    description: `Module for collecting and processing data from the wireless network at the National University of Colombia, Bogotá campus consists on the design and implementation of a monitoring module for the wireless network at the National University of Colombia’s Bogotá campus, with the goal of collecting, processing,
-    and publishing information on the number of clients connected to the access points distributed across the campus. The solution uses the SNMP protocol to query multiple Cisco wireless controllers and was developed in Go,
-    leveraging concurrency mechanisms to optimize execution times. The system transforms low-level information from the network infrastructure into consolidated data by building, through a processing workflow consisting of collection,
-    processing and publication stages. As a result, a tool was developed capable of delivering up-to-date information on wireless network occupancy in less than thirty seconds, enabling it to feed visualization systems such as heat maps and facilitating network monitoring,
-    analysis of usage patterns, and decision-making related to the management and expansion of the campus connectivity infrastructure.`,
-    BulletPoints: [
-      'Built a monitoring backend module using Golang, emphasizing concurrency to optimize execution times and ensure efficient data collection from multiple Cisco wireless controllers.',
-      'Implemented a data processing workflow that transforms low-level SNMP network information into consolidated data, enabling real-time insights into wireless network occupancy.',
-      'Developed a publication mechanism to deliver up-to-date information in JSON format, on wireless network occupancy in less than thirty seconds, supporting visualization systems like heat maps for effective network monitoring and decision-making.',
-      'Impulsed and implemented two publication methods: a REST API and a WebSocket server, and RabbitMQ event queue following the publish-subscribe pattern, allowing for flexible data dissemination and integration with other systems.',
-    ],
+    description: {
+      en: 'Module for collecting and processing data from the wireless network at the Universidad Nacional de Colombia, Bogotá campus. It consists of the design and implementation of a monitoring module for the campus wireless network, with the goal of collecting, processing, and publishing information on the number of clients connected to the access points distributed across the campus. The solution uses the SNMP protocol to query multiple Cisco wireless controllers and was developed in Go, leveraging concurrency mechanisms to optimize execution times. The system transforms low-level information from the network infrastructure into consolidated data through a processing workflow made up of collection, processing, and publication stages. As a result, a tool was developed that is capable of delivering up-to-date information on wireless network occupancy in less than thirty seconds, enabling it to feed visualization systems such as heat maps and facilitating network monitoring, analysis of usage patterns, and decision-making related to the management and expansion of the campus connectivity infrastructure.',
+      es: 'Módulo de recolección y procesamiento de datos de la red inalámbrica de la Universidad Nacional de Colombia, sede Bogotá. Consiste en el diseño y la implementación de un módulo de monitoreo de la red inalámbrica del campus, con el objetivo de recolectar, procesar y publicar información sobre el número de clientes conectados a los puntos de acceso distribuidos en el campus. La solución usa el protocolo SNMP para consultar varios controladores inalámbricos Cisco y fue desarrollada en Go, aprovechando mecanismos de concurrencia para optimizar los tiempos de ejecución. El sistema transforma la información de bajo nivel de la infraestructura de red en datos consolidados mediante un flujo de procesamiento compuesto por las etapas de recolección, procesamiento y publicación. Como resultado, se desarrolló una herramienta capaz de entregar información actualizada sobre la ocupación de la red inalámbrica en menos de treinta segundos, lo que permite alimentar sistemas de visualización como mapas de calor y facilita el monitoreo de la red, el análisis de patrones de uso y la toma de decisiones relacionadas con la gestión y la expansión de la infraestructura de conectividad del campus.',
+    },
+    BulletPoints: {
+      en: [
+        'Built a monitoring backend module using Golang, emphasizing concurrency to optimize execution times and ensure efficient data collection from multiple Cisco wireless controllers.',
+        'Implemented a data processing workflow that transforms low-level SNMP network information into consolidated data, enabling real-time insights into wireless network occupancy.',
+        'Developed a publication mechanism to deliver up-to-date information in JSON format on wireless network occupancy in less than thirty seconds, supporting visualization systems like heat maps for effective network monitoring and decision-making.',
+        'Drove and implemented two publication methods: a REST API and a WebSocket server, plus a RabbitMQ event queue following the publish-subscribe pattern, allowing flexible data dissemination and integration with other systems.',
+      ],
+      es: [
+        'Construí un módulo backend de monitoreo en Golang, con énfasis en la concurrencia para optimizar los tiempos de ejecución y garantizar una recolección eficiente de datos de varios controladores inalámbricos Cisco.',
+        'Implementé un flujo de procesamiento de datos que transforma la información SNMP de bajo nivel de la red en datos consolidados, lo que permite obtener información en tiempo real sobre la ocupación de la red inalámbrica.',
+        'Desarrollé un mecanismo de publicación para entregar en formato JSON información actualizada sobre la ocupación de la red inalámbrica en menos de treinta segundos, apoyando sistemas de visualización como mapas de calor para un monitoreo de red y una toma de decisiones efectivos.',
+        'Impulsé e implementé dos métodos de publicación: una REST API y un servidor WebSocket, además de una cola de eventos RabbitMQ que sigue el patrón publish-subscribe, lo que permite una difusión flexible de los datos y su integración con otros sistemas.',
+      ],
+    },
     stack: [
       'Golang',
       'SNMP',
@@ -37,16 +49,26 @@ export const projects: Project[] = [
     route: 'graduation-project',
   },
   {
-    name: 'Portfolio',
+    name: {
+      en: 'Portfolio',
+      es: 'Portafolio',
+    },
     images: [
       '/images/Projects/Portfolio/portfolio-home-footer.webp',
       '/images/Projects/Portfolio/portfolio-home-values.webp',
     ],
-    description: `This is my personal portfolio website where I showcase my projects, skills, and experience. It is built with NextJS and React, and it features a modern design with a focus on user experience.
-    The main objective of this project was to create a personal brand and to have a platform where I can share my work and connect with potential employers or collaborators.`,
-    BulletPoints: [
-      'Beautiful minimalistic design with a focus on user experience and accessibility.',
-    ],
+    description: {
+      en: 'This is my personal portfolio website where I showcase my projects, skills, and experience. It is built with NextJS and React, and it features a modern design with a focus on user experience. The main objective of this project was to create a personal brand and to have a platform where I can share my work and connect with potential employers or collaborators.',
+      es: 'Este es mi sitio web de portafolio personal, donde presento mis proyectos, habilidades y experiencia. Está construido con NextJS y React, y tiene un diseño moderno centrado en la experiencia de usuario. El objetivo principal de este proyecto fue crear una marca personal y contar con una plataforma donde pueda compartir mi trabajo y conectar con posibles empleadores o colaboradores.',
+    },
+    BulletPoints: {
+      en: [
+        'Beautiful minimalistic design with a focus on user experience and accessibility.',
+      ],
+      es: [
+        'Diseño minimalista y atractivo, centrado en la experiencia de usuario y la accesibilidad.',
+      ],
+    },
     stack: [
       'NextJS',
       'React',
@@ -57,20 +79,27 @@ export const projects: Project[] = [
     route: 'portfolio',
   },
   {
-    name: 'Tech Trend Emporium',
+    name: {
+      en: 'Tech Trend Emporium',
+      es: 'Tech Trend Emporium',
+    },
     images: [
       '/images/Projects/TechTrendEmporium/carousel.png'
     ],
-    description: `Tech Trend Emporium is a full-stack e-commerce application developed to provide a secure, scalable, and user-friendly online shopping experience.
-    My primary contributions included developing the frontend and architecting the database, translating business requirements into an intuitive interface and a well-structured data model.
-    The database was designed to efficiently support core e-commerce features such as authentication, product catalog management, shopping carts, wishlists, customer reviews, and order management.
-    Through this project, I gained hands-on experience building responsive web interfaces, designing normalized database schemas, and collaborating in an Agile development environment using Git and Scrum methodologies.
-    Another primary contribution of mine into this project was to face and solve the challenge of follwoing the best CICD practices and implementing a CI/CD pipeline using GitHub Actions, which automated the testing and deployment processes,
-     ensuring that new features and bug fixes could be delivered quickly and reliably to production, while using AWS and Azure cloud resources. This project was implemented during my time as intern at Endava.`,
-    BulletPoints: [
-      'Developed the user interface using React, NextJS and styled it with TailwindCSS.',
-      'Implemented the shopping cart functionality with Redux.',
-    ],
+    description: {
+      en: 'Tech Trend Emporium is a full-stack e-commerce application developed to provide a secure, scalable, and user-friendly online shopping experience. My primary contributions included developing the frontend and architecting the database, translating business requirements into an intuitive interface and a well-structured data model. The database was designed to efficiently support core e-commerce features such as authentication, product catalog management, shopping carts, wishlists, customer reviews, and order management. Through this project, I gained hands-on experience building responsive web interfaces, designing normalized database schemas, and collaborating in an Agile development environment using Git and Scrum methodologies. Another primary contribution of mine was facing and solving the challenge of following CI/CD best practices and implementing a CI/CD pipeline using GitHub Actions, which automated the testing and deployment processes, ensuring that new features and bug fixes could be delivered quickly and reliably to production, while using AWS and Azure cloud resources. This project was implemented during my time as an intern at Endava.',
+      es: 'Tech Trend Emporium es una aplicación de comercio electrónico full-stack desarrollada para ofrecer una experiencia de compra en línea segura, escalable y fácil de usar. Mis principales contribuciones fueron el desarrollo del frontend y el diseño de la arquitectura de la base de datos, traduciendo los requisitos del negocio en una interfaz intuitiva y un modelo de datos bien estructurado. La base de datos fue diseñada para soportar de forma eficiente las funciones centrales de un e-commerce, como la autenticación, la gestión del catálogo de productos, los carritos de compra, las listas de deseos, las reseñas de clientes y la gestión de pedidos. Con este proyecto adquirí experiencia práctica construyendo interfaces web responsivas, diseñando esquemas de base de datos normalizados y colaborando en un entorno de desarrollo ágil con Git y la metodología Scrum. Otra de mis contribuciones principales fue afrontar y resolver el reto de seguir las mejores prácticas de CI/CD e implementar un pipeline de CI/CD con GitHub Actions, que automatizó los procesos de pruebas y deploy, garantizando que las nuevas funcionalidades y correcciones de errores llegaran a producción de forma rápida y confiable, usando recursos de nube de AWS y Azure. Este proyecto se realizó durante mi práctica en Endava.',
+    },
+    BulletPoints: {
+      en: [
+        'Developed the user interface using React and NextJS, and styled it with TailwindCSS.',
+        'Implemented the shopping cart functionality with Redux.',
+      ],
+      es: [
+        'Desarrollé la interfaz de usuario con React y NextJS, y la estilicé con TailwindCSS.',
+        'Implementé la funcionalidad del carrito de compras con Redux.',
+      ],
+    },
     stack: [
       'Typescript',
       'NextJS',
@@ -84,34 +113,32 @@ export const projects: Project[] = [
     route: 'tech-trend-emporium',
   },
   {
-    name: 'UNstocked',
+    name: {
+      en: 'UNstocked',
+      es: 'UNstocked',
+    },
     images: [
       '/images/Projects/UNstocked/UNstocked-login.webp',
       '/images/Projects/UNstocked/UNstocked-products.webp',
       '/images/Projects/UNstocked/UNstocked-sale.webp',
-      '/images/Projects/UNstocked/UNstocked-transactions.webp'     
+      '/images/Projects/UNstocked/UNstocked-transactions.webp'
     ],
-    description: `This is the first formal academic project i have ever worked on.
-    Consists on a web app for a local business that needs to manage their inventory and sales while having the ability to:
-    have an independent user account and logging in and out of it,
-    manage the products and categories of the inventory,
-    manage the transactions of the business and have a dashboard to visualize the related transaction data.
-    The name UNstocked comes from a pun using the word stock and UN that is the prefix of the university i attended,
-    UNAL (Universidad Nacional de Colombia).
-    This project consists of two repositories, backend and frontend.
-    The backend was developed in typescript using NodeJS and Express, while the fronted was developed in NextJS.
-    The database model used was Non-relational and it was MongoDB. The mailing system was nodemailer.
-    In the production of code we used cookies and JWT for the authentication system.
-    The main architectural pattern used was layered architecture, in which the objective was to separate responsibilities into layers.
-    On the frontend side, the main architectural pattern used was component-based architecture with atomic design using React,
-    in which the objective was to create reusable components that can be easily maintained and reused.
-    Finally, the deployment of the project was done using Vercel which is a convenient option for a free tier deployment.
-    https://unstocked-fe.vercel.app/`,
-    BulletPoints: [
-      'Implemented the categories, products and transactions backend CRUD and mailing service.',
-      'Designed and implemented interfaces for the data transfer objects and the database models.',
-      'Refactored functions in the login and register services to use cookies and JWT for the authentication system.',
-    ],
+    description: {
+      en: 'This is the first formal academic project I have ever worked on. It is a web app for a local business that needs to manage its inventory and sales, with the ability to: have an independent user account and log in and out of it, manage the products and categories of the inventory, and manage the transactions of the business, with a dashboard to visualize the related transaction data. The name UNstocked comes from a pun on the word stock and UN, the prefix of the university I attended, UNAL (Universidad Nacional de Colombia). The project consists of two repositories, backend and frontend. The backend was developed in TypeScript using NodeJS and Express, while the frontend was developed in NextJS. The database model used was non-relational, with MongoDB, and the mailing system was Nodemailer. We used cookies and JWT for the authentication system. The main architectural pattern was layered architecture, whose objective is to separate responsibilities into layers. On the frontend side, the main architectural pattern was component-based architecture with atomic design using React, whose objective is to create reusable components that are easy to maintain. Finally, the project was deployed on Vercel, a convenient option for a free-tier deployment. https://unstocked-fe.vercel.app/',
+      es: 'Este es el primer proyecto académico formal en el que trabajé. Es una aplicación web para un negocio local que necesita administrar su inventario y sus ventas, con la capacidad de: tener una cuenta de usuario independiente e iniciar y cerrar sesión en ella, administrar los productos y las categorías del inventario, y administrar las transacciones del negocio, con un dashboard para visualizar los datos de dichas transacciones. El nombre UNstocked surge de un juego de palabras entre stock y UN, el prefijo de la universidad a la que asistí, UNAL (Universidad Nacional de Colombia). El proyecto consta de dos repositorios, backend y frontend. El backend se desarrolló en TypeScript con NodeJS y Express, mientras que el frontend se desarrolló en NextJS. El modelo de base de datos fue no relacional, con MongoDB, y el sistema de correo fue Nodemailer. Usamos cookies y JWT para el sistema de autenticación. El principal patrón arquitectónico fue la arquitectura por capas, cuyo objetivo es separar las responsabilidades en capas. En el frontend, el principal patrón arquitectónico fue la arquitectura basada en componentes con diseño atómico usando React, cuyo objetivo es crear componentes reutilizables y fáciles de mantener. Finalmente, el proyecto se desplegó en Vercel, una opción conveniente para un deploy en el plan gratuito. https://unstocked-fe.vercel.app/',
+    },
+    BulletPoints: {
+      en: [
+        'Implemented the backend CRUD for categories, products and transactions, and the mailing service.',
+        'Designed and implemented interfaces for the data transfer objects and the database models.',
+        'Refactored functions in the login and register services to use cookies and JWT for the authentication system.',
+      ],
+      es: [
+        'Implementé el CRUD del backend para categorías, productos y transacciones, y el servicio de correo.',
+        'Diseñé e implementé las interfaces de los objetos de transferencia de datos y de los modelos de la base de datos.',
+        'Refactoricé funciones de los servicios de inicio de sesión y registro para usar cookies y JWT en el sistema de autenticación.',
+      ],
+    },
     stack: [
       'NodeJS',
       'Express',
@@ -125,7 +152,10 @@ export const projects: Project[] = [
     route: 'unstocked',
   },
   {
-    name: 'Valracol',
+    name: {
+      en: 'Valracol',
+      es: 'Valracol',
+    },
     images: [
       '/images/Projects/Valracol/Valracol-home.webp',
       '/images/Projects/Valracol/Valracol-footer.webp',
@@ -133,24 +163,24 @@ export const projects: Project[] = [
       '/images/Projects/Valracol/Valracol-products-bottom.webp',
       '/images/Projects/Valracol/Valracol-products.webp'
     ],
-    description: `Valracol is a Colombian company that provides electric materials,
-    instruments and tools for the industry market and also gives maintenance to transformers and electric generators.
-    This project consists on a web app for the company that is focused on showing products with their details, allowing users
-    to see them and contact the company for more information about them.
-    The main architecture of the project is frontend and backend.
-    The backend was developed in Typescript using Bun for performance and kysely for query building.
-    The main architectural pattern used was layered architecture, in which the objective was to separate responsibilities into layers with controllers and facades.
-    On the database usage, the decision was to use a relational database and the chosen one was PostgreSQL.
-    Talking about the frontend, it was developed in NextJS and the main architectural pattern used was component-based architecture with atomic design,
-    in which the objective was to create reusable components that can be easily maintained and reused. The framework
-    used for the component oriented development was React, using and adapting components from Flowbite and TailwindCSS forthe styling.
-    `,
-    BulletPoints: [
-      'Implemented the products and categories backend CRUD.',
-      'Designed and implemented the database in PostgreSQL and applying normalization techniques to optimize the database structure.',
-      'Designed and implemented React components for the navbar, footer, product cards home page.',
-      'Looked for and adapted a leaflet map component to show the location of the company in the home page, later migrating to google maps API to have more control over the component.',
-    ],
+    description: {
+      en: 'Valracol is a Colombian company that provides electrical materials, instruments and tools for the industrial market, and also maintains transformers and electric generators. This project is a web app for the company, focused on showing products with their details, allowing users to view them and contact the company for more information about them. The project is split into frontend and backend. The backend was developed in TypeScript using Bun for performance and Kysely for query building. The main architectural pattern was layered architecture, whose objective is to separate responsibilities into layers with controllers and facades. For data storage, the decision was to use a relational database, and the chosen one was PostgreSQL. The frontend was developed in NextJS, and the main architectural pattern was component-based architecture with atomic design, whose objective is to create reusable components that are easy to maintain. The framework used for component-oriented development was React, using and adapting components from Flowbite and TailwindCSS for the styling.',
+      es: 'Valracol es una empresa colombiana que suministra materiales eléctricos, instrumentos y herramientas para el mercado industrial, y que además realiza mantenimiento de transformadores y generadores eléctricos. Este proyecto es una aplicación web para la empresa, enfocada en mostrar productos con sus detalles, permitiendo a los usuarios verlos y contactar a la empresa para obtener más información sobre ellos. El proyecto se divide en frontend y backend. El backend se desarrolló en TypeScript usando Bun por su rendimiento y Kysely para la construcción de consultas. El principal patrón arquitectónico fue la arquitectura por capas, cuyo objetivo es separar las responsabilidades en capas con controladores y fachadas. Para el almacenamiento de datos se decidió usar una base de datos relacional, y la elegida fue PostgreSQL. El frontend se desarrolló en NextJS, y el principal patrón arquitectónico fue la arquitectura basada en componentes con diseño atómico, cuyo objetivo es crear componentes reutilizables y fáciles de mantener. El framework usado para el desarrollo orientado a componentes fue React, utilizando y adaptando componentes de Flowbite y TailwindCSS para los estilos.',
+    },
+    BulletPoints: {
+      en: [
+        'Implemented the backend CRUD for products and categories.',
+        'Designed and implemented the database in PostgreSQL, applying normalization techniques to optimize the database structure.',
+        'Designed and implemented React components for the navbar, footer, and product cards on the home page.',
+        'Looked for and adapted a Leaflet map component to show the location of the company on the home page, later migrating to the Google Maps API to have more control over the component.',
+      ],
+      es: [
+        'Implementé el CRUD del backend para productos y categorías.',
+        'Diseñé e implementé la base de datos en PostgreSQL, aplicando técnicas de normalización para optimizar su estructura.',
+        'Diseñé e implementé componentes de React para la barra de navegación, el pie de página y las tarjetas de producto de la página de inicio.',
+        'Busqué y adapté un componente de mapa de Leaflet para mostrar la ubicación de la empresa en la página de inicio, y más adelante migré a la API de Google Maps para tener mayor control sobre el componente.',
+      ],
+    },
     stack: [
       'Bun',
       'PostgreSQL',
@@ -163,27 +193,30 @@ export const projects: Project[] = [
     route: 'valracol',
   },
   {
-    name: 'Induguantes',
+    name: {
+      en: 'Induguantes',
+      es: 'Induguantes',
+    },
     images: [
       '/images/Projects/Induguantes/Induguantes-hero.webp',
       '/images/Projects/Induguantes/Induguantes-map.webp',
       '/images/Projects/Induguantes/Induguantes-productos-bottom.webp',
       '/images/Projects/Induguantes/Induguantes-productos.webp'
     ],
-    description: `Induguantes del Llano is a Colombian company that commercializes industrial security elements and products
-    to guarantee the safety of workers in the industry. This project consists on a web app for the company that is focused on showing products with their details,
-    allowing users to check them and contact the company for more information about them.
-    The main architecture of the project is frontend and backend.
-    The frontend was developed in typescript using Angular 20, with the use of bun for performance.
-    Atomic design was used as the main frontend architectural pattern because it allows developers and maintainers to
-    create reusable components.
-
-    `,
-    BulletPoints: [
-      'Developed suitable home and products pages using components and seeking easy use and responsiveness.',
-      'Implemented a map component using google maps API to show the location of the company in the home page.',
-
-    ],
+    description: {
+      en: 'Induguantes del Llano is a Colombian company that sells industrial safety elements and products to guarantee the safety of workers in the industry. This project is a web app for the company, focused on showing products with their details, allowing users to view them and contact the company for more information about them. The project is split into frontend and backend. The frontend was developed in TypeScript using Angular 20, with Bun for performance. Atomic design was used as the main frontend architectural pattern because it allows developers and maintainers to create reusable components.',
+      es: 'Induguantes del Llano es una empresa colombiana que comercializa elementos y productos de seguridad industrial para garantizar la seguridad de los trabajadores en la industria. Este proyecto es una aplicación web para la empresa, enfocada en mostrar productos con sus detalles, permitiendo a los usuarios verlos y contactar a la empresa para obtener más información sobre ellos. El proyecto se divide en frontend y backend. El frontend se desarrolló en TypeScript usando Angular 20, con Bun para mejorar el rendimiento. Se usó el diseño atómico como principal patrón arquitectónico del frontend porque permite a desarrolladores y mantenedores crear componentes reutilizables.',
+    },
+    BulletPoints: {
+      en: [
+        'Developed suitable home and products pages using components, seeking ease of use and responsiveness.',
+        'Implemented a map component using the Google Maps API to show the location of the company on the home page.',
+      ],
+      es: [
+        'Desarrollé las páginas de inicio y de productos usando componentes, buscando facilidad de uso y diseño responsivo.',
+        'Implementé un componente de mapa con la API de Google Maps para mostrar la ubicación de la empresa en la página de inicio.',
+      ],
+    },
     stack: [
       'TailwindCSS',
       'Flowbite',
@@ -194,19 +227,29 @@ export const projects: Project[] = [
     route: 'induguantes',
   },
   {
-    name: 'Share2us',
+    name: {
+      en: 'Share2us',
+      es: 'Share2us',
+    },
     images: [
       '/images/Projects/Share2us/share2us-logos.webp',
     ],
-    description: `Share2us is a project that consists on a web app that provides a way of sharing files between users using
-    customizable links that can be protected with passwords and have an expiration date. The idea behind the project emerged by thinking
-    on an easy way of sharing files rapidly without much configuration and having always the most control. It was also needy to protect
-    users from malicious files, so the project also has a file scanning system that uses the VirusTotal API to scan the files uploaded by users and protect them from sharing malicious files.`,
-    BulletPoints: [
-      'Contributed in the creation of the backend architecture and the implementation of the file scanning system using the VirusTotal API.',
-      'Fixed and added frontend features like landing page, animations, FAQ.',
-      'Designed and implemented the database in PostgreSQL and applying normalization techniques to optimize the database structure.',
-    ],
+    description: {
+      en: 'Share2us is a web app that provides a way of sharing files between users using customizable links that can be protected with passwords and have an expiration date. The idea behind the project emerged from thinking of an easy way of sharing files quickly, without much configuration and while always keeping control. It was also necessary to protect users from malicious files, so the project also has a file scanning system that uses the VirusTotal API to scan the files uploaded by users and prevent the sharing of malicious files.',
+      es: 'Share2us es una aplicación web que ofrece una forma de compartir archivos entre usuarios mediante enlaces personalizables que pueden protegerse con contraseña y tener fecha de expiración. La idea del proyecto surgió al pensar en una forma sencilla de compartir archivos rápidamente, sin mucha configuración y conservando siempre el mayor control. También era necesario proteger a los usuarios de archivos maliciosos, por lo que el proyecto cuenta además con un sistema de escaneo de archivos que usa la API de VirusTotal para analizar los archivos que suben los usuarios y evitar que se compartan archivos maliciosos.',
+    },
+    BulletPoints: {
+      en: [
+        'Contributed to the creation of the backend architecture and the implementation of the file scanning system using the VirusTotal API.',
+        'Fixed and added frontend features like the landing page, animations, and FAQ.',
+        'Designed and implemented the database in PostgreSQL, applying normalization techniques to optimize the database structure.',
+      ],
+      es: [
+        'Contribuí a la creación de la arquitectura del backend y a la implementación del sistema de escaneo de archivos con la API de VirusTotal.',
+        'Corregí y agregué funcionalidades del frontend como la landing page, las animaciones y las preguntas frecuentes.',
+        'Diseñé e implementé la base de datos en PostgreSQL, aplicando técnicas de normalización para optimizar su estructura.',
+      ],
+    },
     stack: ['NodeJS',
             'Express',
             'PostgreSQL',
@@ -219,17 +262,27 @@ export const projects: Project[] = [
     route: 'share2us',
   },
   {
-    name: 'Mi Ciudad a Mordiscos',
+    name: {
+      en: 'Mi Ciudad a Mordiscos',
+      es: 'Mi Ciudad a Mordiscos',
+    },
     images: [
       '/images/Projects/Mcam/mcam.webp'
     ],
-    description: `Mi ciudad a mordiscos was an important academic project where our team and I brought to life a web application that consisted
-    of a map where you could see the punctuation of restaurants, comments and menus. The main objective of the project was to provide a way of sharing opinions
-    about restaurants and their food, so that users could have a better idea of where to go and what to eat. The main need was to implement it using a modular microservices architecture.`,
-    BulletPoints: [
-      'Worked on the implementation of the backend architecture and the database model in PostgreSQL using geographic referencing data.',
-      'Contributed on the load balancer configuration using Nginx to improve the performance of the application and scalability.',
-    ],
+    description: {
+      en: 'Mi Ciudad a Mordiscos was an important academic project in which our team and I brought to life a web application consisting of a map where you could see restaurant ratings, comments and menus. The main objective of the project was to provide a way of sharing opinions about restaurants and their food, so that users could have a better idea of where to go and what to eat. The main requirement was to implement it using a modular microservices architecture.',
+      es: 'Mi Ciudad a Mordiscos fue un importante proyecto académico en el que mi equipo y yo dimos vida a una aplicación web que consistía en un mapa donde se podían ver las calificaciones de restaurantes, los comentarios y los menús. El objetivo principal del proyecto era ofrecer una forma de compartir opiniones sobre los restaurantes y su comida, para que los usuarios tuvieran una mejor idea de adónde ir y qué comer. El requisito principal era implementarlo con una arquitectura modular de microservicios.',
+    },
+    BulletPoints: {
+      en: [
+        'Worked on the implementation of the backend architecture and the database model in PostgreSQL using geographic referencing data.',
+        'Contributed to the load balancer configuration using Nginx to improve the performance and scalability of the application.',
+      ],
+      es: [
+        'Trabajé en la implementación de la arquitectura del backend y del modelo de base de datos en PostgreSQL usando datos de georreferenciación.',
+        'Contribuí a la configuración del balanceador de carga con Nginx para mejorar el rendimiento y la escalabilidad de la aplicación.',
+      ],
+    },
     stack: [
       'NodeJS',
       'Express',

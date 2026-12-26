@@ -1,5 +1,3 @@
-<link href='https://fonts.googleapis.com/css?family=Montserrat' rel='stylesheet'>
-<div style="font-family: 'Montserrat', sans-serif;">
 
 # Prompt Engineering - Guía Básica de Buenas Prácticas
 
@@ -363,5 +361,3 @@ Un *prompt* de alta calidad normalmente contiene:
 Siguiendo estas prácticas es posible obtener respuestas más precisas, consistentes y útiles de los modelos de lenguaje (LLMs).
 
 Guía creada por **Juan Camilo Cárdenas Zabala**, adaptando información del curso IA sin límites de AWS.
-
-</div>

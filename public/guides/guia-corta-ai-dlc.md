@@ -1,5 +1,3 @@
-<link href='https://fonts.googleapis.com/css?family=Montserrat' rel='stylesheet'>
-<div style="font-family: 'Montserrat', sans-serif;">
 
 # Guía corta sobre el AI-Driven Development Life Cycle (AI-DLC)
 
@@ -295,5 +293,3 @@ El reto para los equipos de ingeniería ya no será únicamente aprender a utili
 ---
 
 *Guía creada por **Juan Camilo Cárdenas Zabala**, adaptando información de las referencias anteriores y material sobre AI-Driven Development Life Cycle.*
-
-</div>

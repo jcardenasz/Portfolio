@@ -1,5 +1,3 @@
-<link href='https://fonts.googleapis.com/css?family=Montserrat' rel='stylesheet'>
-<div style="font-family: 'Montserrat', sans-serif;">
 
 # Agentes de IA y nuestra relación con ellos
 
@@ -154,5 +152,3 @@ En mi opinión, los agentes de IA no reemplazarán a los profesionales, sino que
 ---
 
 *Nota creada por **Juan Camilo Cárdenas Zabala** y adaptada a partir del curso **IA sin límites** de AWS, complementada con información pública de Google Cloud, AWS e IBM.*
-
-</div>

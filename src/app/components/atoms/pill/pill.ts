@@ -1,4 +1,4 @@
-import { Component, Input, signal } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 export interface PillItem {
   title: string;
@@ -7,26 +7,10 @@ export interface PillItem {
 
 @Component({
   selector: 'app-pill',
-  standalone: true,
   imports: [],
   templateUrl: './pill.html',
   styleUrl: './pill.css',
 })
 export class Pill {
-  @Input() item!: PillItem;
-  @Input() trigger: 'hover' = 'hover';
-
-  isActive = signal(false);
-show() {
-    if (this.trigger === 'hover') {
-      this.isActive.set(true);
-    }
-  }
-
-  hide() {
-    if (this.trigger === 'hover') {
-      this.isActive.set(false);
-    }
-  }
-
+  @Input({ required: true }) item!: PillItem;
 }

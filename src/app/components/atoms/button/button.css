@@ -1,12 +1,8 @@
 .button {
+  display: inline-block;
   padding: 8px 16px;
   border-radius: 6px;
   text-decoration: none;
-}
-
-.primary {
-  background: #007bff;
-  color: white;
 }
 
 .navbar {
@@ -29,4 +25,12 @@
 .footer:hover {
   background: #ddd;
   color: #000;
+}
+
+/* Phones: five links (Spanish is the longest) must fit one 360px row with a comfortable tap height */
+@media (max-width: 767px) {
+  .navbar {
+    padding: 10px 6px;
+    font-size: 0.9rem;
+  }
 }

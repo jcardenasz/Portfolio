@@ -1,39 +1,46 @@
-import { Component, inject, signal, ViewEncapsulation } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { Component, ViewEncapsulation, computed, inject } from '@angular/core';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { map, of, switchMap } from 'rxjs';
 import { marked } from 'marked';
 import { GuidesService } from '../../services/guides.service';
-import { GuideMeta } from '../../models/guide.model';
-import { RouterLink } from '@angular/router';
+import { I18n } from '../../services/i18n.service';
 
 @Component({
   selector: 'app-guide-detail',
-  standalone: true,
   imports: [RouterLink],
   templateUrl: './guide-detail.html',
   styleUrl: './guide-detail.css',
+  // Needed so the styles reach the HTML generated from Markdown; selectors are scoped by hand.
   encapsulation: ViewEncapsulation.None
 })
 export class GuideDetail {
-  private route = inject(ActivatedRoute);
   private guidesService = inject(GuidesService);
-  private sanitizer = inject(DomSanitizer);
+  protected i18n = inject(I18n);
 
-  guide = signal<GuideMeta | undefined>(undefined);
-  content = signal<SafeHtml>('');
+  private routeParam = toSignal(
+    inject(ActivatedRoute).paramMap.pipe(map(params => params.get('route'))),
+    { initialValue: null }
+  );
 
-  constructor() {
-    const routeParam = this.route.snapshot.paramMap.get('route');
-    if (!routeParam) return;
+  guide = computed(() => {
+    const route = this.routeParam();
+    return route ? this.guidesService.getGuideByRoute(route) : undefined;
+  });
 
-    const guide = this.guidesService.getGuideByRoute(routeParam);
-    this.guide.set(guide);
+  private source = computed(() => {
+    const guide = this.guide();
+    return guide && { fileName: guide.fileName, lang: this.i18n.lang() };
+  });
 
-    if (guide) {
-      this.guidesService.getGuideContent(guide.fileName).subscribe(md => {
-        const html = marked.parse(md, { async: false }) as string;
-        this.content.set(this.sanitizer.bypassSecurityTrustHtml(html));
-      });
-    }
-  }
+  // [innerHTML] runs Angular's sanitizer: Markdown HTML stays, scripts/styles/handlers are stripped.
+  content = toSignal(
+    toObservable(this.source).pipe(
+      switchMap(src => src
+        ? this.guidesService.getGuideContent(src.fileName, src.lang).pipe(
+            map(md => marked.parse(md, { async: false }) as string))
+        : of(''))
+    ),
+    { initialValue: '' }
+  );
 }

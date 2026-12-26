@@ -1,5 +1,4 @@
 .hero-section {
-  margin-top: 2.5rem;
   position: relative;
   height: 70vh;
   max-height: 37.5rem;
@@ -17,10 +16,6 @@
   filter: brightness(0.5);
 }
 
-.hero-video img {
-  opacity: 0.4;
-}
-
 .hero-overlay {
   position: relative;
   z-index: 1;
@@ -35,8 +30,13 @@
 }
 
 .hero-overlay h1 {
-  font-size: 2rem;
+  font-size: clamp(1.25rem, 4.5vw, 2rem);
   font-family: monospace;
+  /* Reserve three lines so the text below does not jump while typing on phones */
+  min-height: 3lh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .cursor {
@@ -52,4 +52,10 @@
 @keyframes blink {
   0%, 50% { opacity: 1; }
   50.01%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blink {
+    animation: none;
+  }
 }

@@ -1,20 +1,18 @@
-<div class="contact-container mx-auto max-w-2xl py-20">
+@let t = i18n.t().contact;
+<div class="contact-container mx-auto max-w-2xl py-20 px-6">
   <section class="contact-hero text-center">
-    <h1 class="text-4xl font-bold mb-4 pt-20">Let's Talk</h1>
-    <p class="text-xl text-gray-600 mb-12">
-      Do you have a project in mind, a question, or just want to connect? Send me an email... I usually respond within a day.
-    </p>
+    <h1 class="text-4xl font-bold mb-4">{{ t.title }}</h1>
+    <p class="text-xl text-muted mb-12">{{ t.intro }}</p>
 
-    <a [href]="mailtoLink" class="mailto-button">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 4h16v16H4z" opacity="0"/>
+    <a [href]="mailtoLink()" class="mailto-button">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6z"/>
         <polyline points="22 6 12 13 2 6"/>
       </svg>
       <span>{{ email }}</span>
     </a>
 
-    <p class="mailto-hint">Click to open your email client</p>
+    <p class="mailto-hint">{{ t.hint }}</p>
   </section>
 
   <app-socials></app-socials>

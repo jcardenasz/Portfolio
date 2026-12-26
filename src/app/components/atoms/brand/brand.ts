@@ -1,5 +1,4 @@
 import { Component, Input } from '@angular/core';
-import { brands } from './brandList';
 
 @Component({
   selector: 'app-brand',
