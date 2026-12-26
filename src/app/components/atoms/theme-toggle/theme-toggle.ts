@@ -11,7 +11,6 @@ type Theme = 'light' | 'dark';
 @Component({
   selector: 'app-theme-toggle',
   templateUrl: './theme-toggle.html',
-  styleUrl: './theme-toggle.css',
 })
 export class ThemeToggle {
   private html = inject(DOCUMENT).documentElement;

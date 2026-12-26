@@ -1,32 +1,25 @@
-/* You can add global styles to this file, and also import other style files */
 @import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 @font-face {
     font-family: 'Satoshi';
-    src: url('/fonts/Satoshi/Satoshi-Regular.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-@font-face {
-    font-family: 'New Kansas';
-    src: url('/fonts/NewKansas/NewKansas-Regular.otf') format('opentype');
-    font-weight: normal;
+    src: url('/fonts/Satoshi/Satoshi-Variable.woff2') format('woff2');
+    font-weight: 300 900;
     font-style: normal;
     font-display: swap;
 }
 
 /*
  * Color tokens. Light values are the site's original colors; dark values come from the
- * same neutral/blue family. The blue navbar, footer and values band stay the same in both.
- * index.html sets data-theme on <html> before first paint.
+ * same neutral/blue family. index.html sets data-theme on <html> before first paint.
  */
 :root {
     color-scheme: light;
     --bg: #ffffff;
+    --nav-bg: rgba(255, 255, 255, 0.87);
     --surface: #f4f6fb;
     --surface-hover: #eaf0fd;
-    --band: #f0f0f0;
     --border: #e4e8f2;
     --rule: #e5e7eb;
     --border-accent: #c3d4f7;
@@ -44,9 +37,9 @@
 :root[data-theme='dark'] {
     color-scheme: dark;
     --bg: #0f0f10;
+    --nav-bg: rgba(15, 15, 16, 0.87);
     --surface: #1a1a1a;
     --surface-hover: #222222;
-    --band: #1a1a1a;
     --border: #2a2a2a;
     --rule: #2a2a2a;
     --border-accent: #345091;
@@ -61,13 +54,20 @@
     --code-bg: #050505;
 }
 
-/* Tailwind utilities for the tokens: text-ink, text-muted, text-accent, bg-surface… */
+@theme {
+    --font-sans: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+}
+
 @theme inline {
+    --color-canvas: var(--bg);
+    --color-surface: var(--surface);
+    --color-line: var(--border);
     --color-ink: var(--ink);
     --color-soft: var(--text-soft);
     --color-muted: var(--text-muted);
     --color-accent: var(--accent);
-    --color-surface: var(--surface);
+    --color-accent-strong: var(--accent-strong);
+    --color-on-accent: var(--on-accent);
 }
 
 body {

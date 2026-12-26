@@ -1,0 +1,18 @@
+@let lang = i18n.lang();
+<dl>
+  @for (group of groups; track group.name.en) {
+    <div class="flex flex-col gap-2 border-t border-line py-4">
+      <dt class="font-semibold text-ink">{{ group.name[lang] }}</dt>
+      <dd class="flex flex-wrap gap-2">
+        @for (tool of group.tools; track tool.name) {
+          <span class="inline-flex items-center gap-2 rounded-full border border-line px-3 py-[0.45rem] text-sm leading-none text-soft">
+            @if (tool.icon) {
+              <span class="size-4 bg-current mask-contain mask-center mask-no-repeat" [style.mask-image]="'url(icons/tech/' + tool.icon + '.svg)'" aria-hidden="true"></span>
+            }
+            {{ tool.name }}
+          </span>
+        }
+      </dd>
+    </div>
+  }
+</dl>

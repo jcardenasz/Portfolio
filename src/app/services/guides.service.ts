@@ -13,6 +13,10 @@ export class GuidesService {
     return GUIDES;
   }
 
+  getLatestGuides(count: number): GuideMeta[] {
+    return [...GUIDES].sort((a, b) => b.date.localeCompare(a.date)).slice(0, count);
+  }
+
   getGuideByRoute(route: string): GuideMeta | undefined {
     return GUIDES.find(g => g.route === route);
   }

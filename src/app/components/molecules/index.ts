@@ -1,3 +1,2 @@
-export { ToolsCarousel } from './tools-carousel/tools-carousel';
-export { Values } from './values/values';
-export { Socials} from './socials/socials';
+export { Skills } from './skills/skills';
+export { Socials } from './socials/socials';
