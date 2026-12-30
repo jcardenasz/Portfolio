@@ -81,6 +81,8 @@ const en = {
     previous: 'Previous image',
     next: 'Next image',
     goTo: 'Go to image',
+    visitSite: 'Visit site',
+    viewCode: 'View code',
   },
   guides: {
     title: 'Guides',
@@ -177,6 +179,8 @@ const es: Translation = {
     previous: 'Imagen anterior',
     next: 'Imagen siguiente',
     goTo: 'Ir a la imagen',
+    visitSite: 'Ver sitio',
+    viewCode: 'Ver código',
   },
   guides: {
     title: 'Guías',

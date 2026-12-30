@@ -7,6 +7,17 @@
     <h1>{{ p.name[lang] }}</h1>
     <p class="description">{{ p.description[lang] }}</p>
 
+    @if (p.siteUrl || p.repoUrl) {
+      <div class="mb-8 flex flex-wrap gap-3">
+        @if (p.siteUrl) {
+          <a [href]="p.siteUrl" target="_blank" rel="noopener" class="inline-flex min-h-12 items-center rounded-full bg-accent px-6 font-semibold text-on-accent hover:bg-accent-strong">{{ t.projects.visitSite }} ↗</a>
+        }
+        @if (p.repoUrl) {
+          <a [href]="p.repoUrl" target="_blank" rel="noopener" class="inline-flex min-h-12 items-center rounded-full border border-current px-6 font-semibold text-ink hover:text-accent">{{ t.projects.viewCode }} ↗</a>
+        }
+      </div>
+    }
+
     @if (p.images.length > 1) {
       <div class="carousel">
         <div class="carousel-track">

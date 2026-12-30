@@ -13,6 +13,8 @@ export interface Project {
   BulletPoints: Localized<string[]>;
   stack: string[];
   route: string;
+  siteUrl?: string;
+  repoUrl?: string;
   featured?: FeaturedDetails;
 }
 
@@ -229,37 +231,45 @@ export const projects: Project[] = [
   },
   {
     name: {
-      en: 'Induguantes',
-      es: 'Induguantes',
+      en: 'Induguantes del Llano',
+      es: 'Induguantes del Llano',
     },
     images: [
-      '/images/Projects/Induguantes/Induguantes-hero.webp',
-      '/images/Projects/Induguantes/Induguantes-map.webp',
-      '/images/Projects/Induguantes/Induguantes-productos-bottom.webp',
-      '/images/Projects/Induguantes/Induguantes-productos.webp'
+      '/images/Projects/Induguantes/idl-inicio.webp',
+      '/images/Projects/Induguantes/idl-productos.webp',
+      '/images/Projects/Induguantes/idl-ficha.webp',
+      '/images/Projects/Induguantes/idl-cotizar.webp',
     ],
     description: {
-      en: 'Induguantes del Llano is a Colombian company that sells industrial safety elements and products to guarantee the safety of workers in the industry. This project is a web app for the company, focused on showing products with their details, allowing users to view them and contact the company for more information about them. The project is split into frontend and backend. The frontend was developed in TypeScript using Angular 20, with Bun for performance. Atomic design was used as the main frontend architectural pattern because it allows developers and maintainers to create reusable components.',
-      es: 'Induguantes del Llano es una empresa colombiana que comercializa elementos y productos de seguridad industrial para garantizar la seguridad de los trabajadores en la industria. Este proyecto es una aplicación web para la empresa, enfocada en mostrar productos con sus detalles, permitiendo a los usuarios verlos y contactar a la empresa para obtener más información sobre ellos. El proyecto se divide en frontend y backend. El frontend se desarrolló en TypeScript usando Angular 20, con Bun para mejorar el rendimiento. Se usó el diseño atómico como principal patrón arquitectónico del frontend porque permite a desarrolladores y mantenedores crear componentes reutilizables.',
+      en: 'Induguantes del Llano is a company in Yopal, Colombia, that sells workwear, personal protective equipment, fire extinguishers and embroidery to businesses. I built its website, live at idl-dotaciones.com: a 70-product catalogue with search and filters, and a quote request that assembles the order, including workwear by garment and size, and sends it through WhatsApp. It is a static site prerendered with Angular 20 and deployed on Cloudflare Pages, with no backend to maintain.',
+      es: 'Induguantes del Llano es una empresa de Yopal que vende dotación, elementos de protección personal, extintores y bordado para empresas. Construí su sitio web, en producción en idl-dotaciones.com: un catálogo de 70 productos con buscador y filtros, y una cotización que arma el pedido, incluida la dotación por prenda y talla, y lo envía por WhatsApp. Es un sitio estático prerenderizado con Angular 20 y desplegado en Cloudflare Pages, sin backend que mantener.',
     },
     BulletPoints: {
       en: [
-        'Developed suitable home and products pages using components, seeking ease of use and responsiveness.',
-        'Implemented a map component using the Google Maps API to show the location of the company on the home page.',
+        'Prerendered all 75 pages with Angular 20 and deployed them on Cloudflare Pages: they load as static HTML, with no server to run.',
+        'Built the quote flow: a cart stored in the browser and a workwear builder by garment, size and embroidery that writes the WhatsApp message.',
+        'Made the site ready for Google: per-page titles and canonical URLs, a sitemap, and structured data for the company, its two stores and the FAQ. The site is indexed.',
+        'Set up security headers with a strict Content Security Policy and a build check that fails when an inline script hash is missing (grade A on securityheaders.com).',
+        'Covered the catalogue, cart and SEO rules with unit tests (Jasmine and Karma).',
       ],
       es: [
-        'Desarrollé las páginas de inicio y de productos usando componentes, buscando facilidad de uso y diseño responsivo.',
-        'Implementé un componente de mapa con la API de Google Maps para mostrar la ubicación de la empresa en la página de inicio.',
+        'Prerenderizé las 75 páginas con Angular 20 y las publiqué en Cloudflare Pages: cargan como HTML estático, sin servidor que mantener.',
+        'Construí la cotización: un carrito guardado en el navegador y un armador de dotación por prenda, talla y bordado que escribe el mensaje de WhatsApp.',
+        'Dejé el sitio listo para Google: títulos y URL canónicas por página, sitemap y datos estructurados de la empresa, sus dos sedes y las preguntas frecuentes. El sitio está indexado.',
+        'Configuré cabeceras de seguridad con una política CSP estricta y un chequeo en el build que falla si falta el hash de un script en línea (nota A en securityheaders.com).',
+        'Cubrí el catálogo, el carrito y las reglas de SEO con pruebas unitarias (Jasmine y Karma).',
       ],
     },
     stack: [
-      'TailwindCSS',
-      'Flowbite',
       'Angular',
-      'Bun',
+      'TypeScript',
+      'Cloudflare Pages',
+      'Jasmine',
       'GitHub',
     ],
     route: 'induguantes',
+    siteUrl: 'https://idl-dotaciones.com',
+    repoUrl: 'https://github.com/jcardenasz/IDGDL-FE',
   },
   {
     name: {
